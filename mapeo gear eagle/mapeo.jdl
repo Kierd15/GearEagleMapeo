@@ -1,0 +1,153 @@
+application {
+    config {
+        baseName geareagle
+        applicationType monolith
+        packageName co.edu.sena.geareagle
+        authenticationType jwt
+        databaseType sql
+        devDatabaseType postgresql
+        prodDatabaseType postgresql
+        cacheProvider no
+        buildTool maven
+        clientFramework react
+        enableTranslation false
+        nativeLanguage es
+        languages [es]
+        websocket false
+        testFrameworks [cucumber]
+        jhiPrefix geareagle
+        reactive false
+        serverPort 8080
+        searchEngine false
+        clientTheme cosmo
+        clientThemeVariant primary
+        skipClient false
+        skipServer false
+    }
+    entities *
+}
+
+
+enum Estado {
+    ACTIVO(ACTIVO),
+    INACTIVO(INACTIVO)
+}
+
+enum EstadoOrden {
+    PENDIENTE,
+    EN_PROCESO,
+    FINALIZADA
+}
+
+// ===== CLIENTES =====
+entity TipoDocumento {
+    estado Estado required
+    nombreDocumento String required unique maxlength(40)
+    sigla String required unique maxlength(10)
+}
+
+entity Cuenta {
+    primerNombre String required maxlength(100)
+    segundoNombre String maxlength(100)
+    primerApellido String required maxlength(100)
+    segundoApellido String maxlength(100)
+    numeroIdentificacion String required unique maxlength(20)
+    telefono String required maxlength(20)
+}
+
+entity Cliente {
+    nombre String required maxlength(100)
+    estado Estado required
+    direccion String required maxlength(50)
+    totalPuntos Integer required
+}
+
+entity Moto {
+    placa String required unique maxlength(10)
+    marca String required maxlength(50)
+    modelo String required maxlength(50)
+}
+
+entity ClienteMoto {
+    estado Estado required
+}
+
+// ===== TALLER =====
+entity Mecanico {
+    estado Estado required
+}
+
+entity Servicio {
+    nombreServicio String required maxlength(100)
+    descripcion String required maxlength(255)
+    precioBase BigDecimal required
+    duracionEstimado Integer required
+}
+
+entity Producto {
+    nombreProducto String required maxlength(100)
+    precio BigDecimal required
+    stock Integer required
+}
+
+entity OrdenTrabajo {
+    fecha Instant required
+    estado EstadoOrden required
+}
+
+entity OrdenTrabajoServicio {
+    cantidad Integer required
+    precioUnitario BigDecimal required
+}
+
+entity OrdenTrabajoProducto {
+    cantidad Integer required
+    precioUnitario BigDecimal required
+}
+
+// ===== FACTURACION =====
+entity Factura {
+    numeroFactura String required maxlength(100)
+    fechaEmision Instant required
+    subtotal BigDecimal required
+    iva BigDecimal required
+    total BigDecimal required
+}
+
+// ===== RELACIONES =====
+relationship OneToOne {
+    Cuenta{user(login)} to User with builtInEntity
+    Cliente{cuenta(primerNombre) required} to Cuenta
+    Mecanico{cuenta(primerNombre) required} to Cuenta
+    Factura{ordenTrabajo required} to OrdenTrabajo{factura}
+
+}
+
+relationship ManyToOne {
+    Cuenta{tipoDocumento(nombreDocumento) required} to TipoDocumento
+
+    ClienteMoto{cliente(nombre) required} to Cliente
+    ClienteMoto{moto(placa) required} to Moto
+
+    OrdenTrabajo{cliente(nombre) required} to Cliente
+    OrdenTrabajo{moto(placa) required} to Moto
+
+    OrdenTrabajoServicio{ordenTrabajo required} to OrdenTrabajo
+    OrdenTrabajoServicio{servicio(nombreServicio) required} to Servicio
+
+    OrdenTrabajoProducto{ordenTrabajo required} to OrdenTrabajo
+    OrdenTrabajoProducto{producto(nombreProducto) required} to Producto
+
+    
+}
+
+relationship ManyToMany {
+    OrdenTrabajo{mecanico} to Mecanico{ordenTrabajo}
+    Mecanico{servicio(nombreServicio)} to Servicio{mecanico}
+}
+
+// =====  FIN RELACIONES =====
+
+paginate * with pagination
+service * with serviceClass
+dto * with mapstruct

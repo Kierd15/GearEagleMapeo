@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20231207141044"
+  },
+  "applications": ["geareagle"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombreServicio",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "precioBase",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "duracionEstimado",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Servicio",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "mecanico",
+      "otherEntityRelationshipName": "servicio",
+      "relationshipName": "mecanico",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

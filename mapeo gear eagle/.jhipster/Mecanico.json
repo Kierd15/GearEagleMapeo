@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20231207140944"
+  },
+  "applications": ["geareagle"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO (ACTIVO),INACTIVO (INACTIVO)"
+    }
+  ],
+  "name": "Mecanico",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "primerNombre",
+      "otherEntityName": "cuenta",
+      "relationshipName": "cuenta",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombreServicio",
+      "otherEntityName": "servicio",
+      "otherEntityRelationshipName": "mecanico",
+      "relationshipName": "servicio",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "ordenTrabajo",
+      "otherEntityRelationshipName": "mecanico",
+      "relationshipName": "ordenTrabajo",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

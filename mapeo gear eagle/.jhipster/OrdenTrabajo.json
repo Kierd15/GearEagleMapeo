@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20231207141244"
+  },
+  "applications": ["geareagle"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fecha",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "EstadoOrden",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDIENTE,EN_PROCESO,FINALIZADA"
+    }
+  ],
+  "name": "OrdenTrabajo",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "cliente",
+      "relationshipName": "cliente",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "placa",
+      "otherEntityName": "moto",
+      "relationshipName": "moto",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "mecanico",
+      "otherEntityRelationshipName": "ordenTrabajo",
+      "relationshipName": "mecanico",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "factura",
+      "otherEntityRelationshipName": "ordenTrabajo",
+      "relationshipName": "factura",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140444_added_entity_TipoDocumento.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140544_added_entity_Cuenta.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140644_added_entity_Cliente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140744_added_entity_Moto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140844_added_entity_ClienteMoto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140944_added_entity_Mecanico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141044_added_entity_Servicio.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141144_added_entity_Producto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141244_added_entity_OrdenTrabajo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141344_added_entity_OrdenTrabajoServicio.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141444_added_entity_OrdenTrabajoProducto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141544_added_entity_Factura.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20231207140544_added_entity_constraints_Cuenta.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140644_added_entity_constraints_Cliente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140844_added_entity_constraints_ClienteMoto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207140944_added_entity_constraints_Mecanico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141244_added_entity_constraints_OrdenTrabajo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141344_added_entity_constraints_OrdenTrabajoServicio.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141444_added_entity_constraints_OrdenTrabajoProducto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231207141544_added_entity_constraints_Factura.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>
