@@ -1,4 +1,4 @@
-# 2026-3315783-trimestre-5-spring-group-2
+# MAPEO GEAR EAGLE
 
 1. **Comprueba si JHipster está instalado:** `npm list -g generator-jhipster`
 
