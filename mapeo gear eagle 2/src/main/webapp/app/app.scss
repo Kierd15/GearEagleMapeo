@@ -1,9 +1,9 @@
 // Override Bootstrap variables
 @import 'bootstrap-variables';
-@import 'bootswatch/dist/cosmo/variables';
+@import 'bootswatch/dist/Flatly/variables';
 // Import Bootstrap source files from node_modules
 @import 'bootstrap/scss/bootstrap';
-@import 'bootswatch/dist/cosmo/bootswatch';
+@import 'bootswatch/dist/Flatly/bootswatch';
 body {
   margin: 0;
 }
