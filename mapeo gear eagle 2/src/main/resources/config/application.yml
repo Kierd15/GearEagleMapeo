@@ -198,7 +198,7 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: geareagle@localhost
+    from: geareagle2025@gmail.com
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**
