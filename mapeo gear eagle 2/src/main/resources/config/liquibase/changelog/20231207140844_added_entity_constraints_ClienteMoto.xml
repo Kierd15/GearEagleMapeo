@@ -8,7 +8,7 @@
     <!--
         Added the constraints for entity ClienteMoto.
     -->
-    <changeSet id="20231207140844-2" author="jhipster">
+    <changeSet id="20231207140844-2" author="Davinson_C">
 
         <addForeignKeyConstraint baseColumnNames="cliente_id"
                                  baseTableName="cliente_moto"

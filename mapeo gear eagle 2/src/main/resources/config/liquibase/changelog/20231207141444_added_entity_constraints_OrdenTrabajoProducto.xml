@@ -8,7 +8,7 @@
     <!--
         Added the constraints for entity OrdenTrabajoProducto.
     -->
-    <changeSet id="20231207141444-2" author="jhipster">
+    <changeSet id="20231207141444-2" author="Davinson_C">
 
         <addForeignKeyConstraint baseColumnNames="orden_trabajo_id"
                                  baseTableName="orden_trabajo_producto"
