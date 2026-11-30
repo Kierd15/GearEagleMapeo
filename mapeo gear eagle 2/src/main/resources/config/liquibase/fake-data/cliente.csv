@@ -1,11 +1,11 @@
 id;nombre;estado;direccion;total_puntos;cuenta_id
-1;sentimental;ACTIVO;blacken pinion;30503;1
-2;verve once;ACTIVO;bravely until;30764;2
-3;enchanting;INACTIVO;writhing;30560;3
-4;if whereas;INACTIVO;aw generally supposing;15473;4
-5;meanwhile;INACTIVO;or celebrate tectonics;2719;5
-6;excluding t-shirt;ACTIVO;hole;3043;6
-7;psst well-made roger;INACTIVO;stark that furthermore;31809;7
-8;considering;ACTIVO;guzzle anti;17860;8
-9;acidic under enthusiastically;INACTIVO;longboat oh;1719;9
-10;if;ACTIVO;damaged;30747;10
+1;Carlos Andrés Gómez;ACTIVO;Calle 80 # 94-15, Quirigua;1250;1
+2;María Fernanda López;ACTIVO;Carrera 68 # 22-40, Salitre;850;2
+3;Juan Sebastián Rodríguez;INACTIVO;Avenida Suba # 115-20;120;3
+4;Laura Camila Martínez;INACTIVO;Calle 13 # 65-10, Puente Aranda;0;4
+5;Andrés Felipe Torres;INACTIVO;Carrera 30 # 45-12, Teusaquillo;45;5
+6;Valentina Ramírez;ACTIVO;Calle 170 # 54-30, Toberín;3400;6
+7;Diego Alejandro Castro;INACTIVO;Avenida Boyacá # 64-18, Normandía;300;7
+8;Natalia Sofía Vargas;ACTIVO;Carrera 7 # 127-48, Usaquén;2150;8
+9;Julián David Morales;INACTIVO;Calle 26 # 85D-55, Modelia;90;9
+10;Paula Andrea Herrera;ACTIVO;Carrera 15 # 93-60, Chicó;1890;10

@@ -8,7 +8,7 @@
     <!--
         Added the constraints for entity Mecanico.
     -->
-    <changeSet id="20231207140944-2" author="jhipster">
+    <changeSet id="20231207140944-2" author="Davinson_C">
 
         <addForeignKeyConstraint baseColumnNames="cuenta_id"
                                  baseTableName="mecanico"

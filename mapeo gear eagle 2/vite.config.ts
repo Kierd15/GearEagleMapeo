@@ -25,7 +25,7 @@ const config = defineConfig({
           ],
           dest: 'swagger-ui',
           rename: (name, ext, srcPath) => {
-            const rel = path.relative(webappDir, path.dirname(srcPath)).replace(/^(\.\.\/)+/, '');
+            const rel = path.relative(webappDir, path.dirname(srcPath)).split(path.sep).join('/').replace(/^(\.\.\/)+/, '');
             return `${'../'.repeat(rel === '.' ? 0 : rel.split('/').length)}${name}.${ext}`;
           },
         },
