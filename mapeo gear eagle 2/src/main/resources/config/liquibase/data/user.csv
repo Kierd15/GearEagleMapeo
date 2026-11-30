@@ -1,3 +1,6 @@
 id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;created_by;last_modified_by
 1;admin;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;Administrator;Administrator;admin@localhost;;true;es;system;system
 2;user;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;User;User;user@localhost;;true;es;system;system
+3;almacenista1;$2a$10$cwSSlA7Em7wqufLzjKL9IOh/V.kuSk.iyPErQtBml2YTflhEgPeQm;Almacenista1;Almacenista1;geareagle2025+1@gmail.com;;true;es;system;system
+4;mecanico1;$2a$10$hCg8u2ZKRP4.OLVHE/CRyuN3Am9w8bOKulM5d44GgLh/4vho2qUm2;Mecanico1;Mecanico1;geareagle2025+2@gmail.com;;true;es;system;system
+5;cliente1;$2a$10$ClAushzgO4zUspZuEoVzm.kkbIsPzfOkUgiDpj3dLstIzVhCqPWh2;Cliente1;Cliente1;geareagle2025+3@gmail.com;;true;es;system;system
