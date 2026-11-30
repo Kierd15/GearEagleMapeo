@@ -1,11 +1,6 @@
 id;estado;nombre_documento;sigla
-1;INACTIVO;worthless;compete wh
-2;INACTIVO;scrape boohoo usefully;expensive
-3;INACTIVO;hateful;rough
-4;INACTIVO;plus;except
-5;INACTIVO;psst quiet;whose even
-6;ACTIVO;headline than detective;dwell anae
-7;ACTIVO;or times fluffy;questionab
-8;INACTIVO;under;although c
-9;ACTIVO;intermix safe pish;elevation 
-10;INACTIVO;wherever um pfft;masculiniz
+1;ACTIVO;Cédula de Ciudadanía;CC
+2;ACTIVO;Cédula de Extranjería;CE
+3;ACTIVO;Tarjeta de Identidad;TI
+4;ACTIVO;Pasaporte;PA
+5;ACTIVO;NIT;NIT
