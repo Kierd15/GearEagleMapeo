@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useCanEdit } from 'app/config/permissions';
 import { Button, Table } from 'react-bootstrap';
 import { JhiItemCount, JhiPagination, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -13,6 +14,7 @@ import { ASC, DESC, ITEMS_PER_PAGE, SORT } from 'app/shared/util/pagination.cons
 import { getEntities } from './cliente.reducer';
 
 export const Cliente = () => {
+  const canEdit = useCanEdit('cliente');
   const dispatch = useAppDispatch();
 
   const pageLocation = useLocation();
