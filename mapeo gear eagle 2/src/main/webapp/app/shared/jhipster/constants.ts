@@ -7,4 +7,7 @@ export const AUTHENTICATION_TOKEN_KEY = 'geareagle-authenticationToken';
 export enum Authority {
   ADMIN = 'ROLE_ADMIN',
   USER = 'ROLE_USER',
+  ALMACENISTA = 'ROLE_ALMACENISTA',
+  MECANICO = 'ROLE_MECANICO',
+  CLIENTE = 'ROLE_CLIENTE',
 }
