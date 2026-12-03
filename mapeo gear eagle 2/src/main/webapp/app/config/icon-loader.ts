@@ -33,6 +33,7 @@ import {
   faUsers,
   faUsersCog,
   faWrench,
+  faCog
 } from '@fortawesome/free-solid-svg-icons';
 
 export const loadIcons = () => {
@@ -70,5 +71,6 @@ export const loadIcons = () => {
     faUsers,
     faUsersCog,
     faWrench,
+    faCog
   );
 };
