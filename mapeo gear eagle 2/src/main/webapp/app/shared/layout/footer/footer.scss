@@ -1,3 +1,52 @@
-.footer {
-  height: 50px;
+.geareagle-footer {
+  background-color: #1f3a5f;
+  color: #ffffff;
+  padding: 2rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__icon-box {
+    background-color: #ffffff;
+    color: #1f3a5f;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  &__titles {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  &__copyright {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
 }
