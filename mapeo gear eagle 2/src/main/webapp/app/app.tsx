@@ -4,8 +4,7 @@ import 'app/config/dayjs';
 
 import React, { useEffect } from 'react';
 import { Card } from 'react-bootstrap';
-import { BrowserRouter } from 'react-router';
-
+import { BrowserRouter, useLocation } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
@@ -20,8 +19,10 @@ import { getSession } from 'app/shared/reducers/authentication';
 
 const baseHref = document.querySelector('base')!.getAttribute('href')!.replace(/\/$/, '');
 
-export const App = () => {
+const AppContent = () => {
   const dispatch = useAppDispatch();
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     dispatch(getSession());
@@ -34,11 +35,12 @@ export const App = () => {
   const isInProduction = useAppSelector(state => state.applicationProfile.inProduction);
   const isOpenAPIEnabled = useAppSelector(state => state.applicationProfile.isOpenAPIEnabled);
 
-  const paddingTop = '60px';
+  const paddingTop = isHomePage ? '0px' : '60px';
+
   return (
-    <BrowserRouter basename={baseHref}>
-      <div className="app-container" style={{ paddingTop }}>
-        <ToastContainer position="top-left" className="toastify-container" toastClassName="toastify-toast" />
+    <div className="app-container" style={{ paddingTop }}>
+      <ToastContainer position="top-left" className="toastify-container" toastClassName="toastify-toast" />
+      {!isHomePage && (
         <ErrorBoundary>
           <Header
             isAuthenticated={isAuthenticated}
@@ -48,17 +50,29 @@ export const App = () => {
             isOpenAPIEnabled={isOpenAPIEnabled}
           />
         </ErrorBoundary>
-        <div className="container-fluid view-container" id="app-view-container">
+      )}
+      <div className={isHomePage ? 'container-fluid p-0' : 'container-fluid view-container'} id="app-view-container">
+        {isHomePage ? (
+          <ErrorBoundary>
+            <AppRoutes />
+          </ErrorBoundary>
+        ) : (
           <Card className="jh-card">
             <ErrorBoundary>
               <AppRoutes />
             </ErrorBoundary>
           </Card>
-          <Footer />
-        </div>
+        )}
+        <Footer />
       </div>
-    </BrowserRouter>
+    </div>
   );
 };
+
+export const App = () => (
+  <BrowserRouter basename={baseHref}>
+    <AppContent />
+  </BrowserRouter>
+);
 
 export default App;
