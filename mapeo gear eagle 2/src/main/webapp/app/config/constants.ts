@@ -2,6 +2,14 @@ export const messages = {
   DATA_ERROR_ALERT: 'Internal Error',
 };
 
+export const AUTHORITIES = {
+  ADMIN: 'ROLE_ADMIN',
+  MECANICO: 'ROLE_MECANICO',
+  RECEPCIONISTA: 'ROLE_RECEPCIONISTA',
+  CLIENTE: 'ROLE_CLIENTE',
+  USER: 'ROLE_USER',
+};
+
 export const APP_DATE_FORMAT = 'DD/MM/YY HH:mm';
 export const APP_TIMESTAMP_FORMAT = 'DD/MM/YY HH:mm:ss';
 export const APP_LOCAL_DATE_FORMAT = 'DD/MM/YYYY';
