@@ -600,6 +600,7 @@ class AccountResourceIT {
         userService.deleteUser("change-password-too-long");
     }
 
+
     @Test
     @Transactional
     @WithMockUser("change-password-empty")
