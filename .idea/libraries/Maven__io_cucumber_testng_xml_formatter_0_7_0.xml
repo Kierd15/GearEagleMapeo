@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Maven: io.cucumber:testng-xml-formatter:0.7.0" type="java-imported" external-system-id="Maven">
+    <properties groupId="io.cucumber" artifactId="testng-xml-formatter" version="0.7.0" baseVersion="0.7.0" />
+    <CLASSES>
+      <root url="jar://$MAVEN_REPOSITORY$/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$MAVEN_REPOSITORY$/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$MAVEN_REPOSITORY$/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
