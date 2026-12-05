@@ -6,7 +6,7 @@ import { Nav, Navbar } from 'react-bootstrap';
 import LoadingBar, { LoadingBarRef } from 'react-top-loading-bar';
 
 import { useAppSelector } from 'app/config/store';
-import { AccountMenu, AdminMenu, EntitiesMenu } from '../menus';
+import {AccountMenu, AdminMenu, EntitiesMenu, RoleMenu} from '../menus';
 
 import { Brand, Home } from './header-components';
 
@@ -48,6 +48,7 @@ const Header = (props: IHeaderProps) => {
         <Navbar.Collapse id="header-tabs">
           <Nav className="ms-auto">
             <Home />
+            {props.isAuthenticated && <RoleMenu />}
             {props.isAuthenticated && <EntitiesMenu />}
             {props.isAuthenticated && props.isAdmin && <AdminMenu showOpenAPI={props.isOpenAPIEnabled} />}
             <AccountMenu isAuthenticated={props.isAuthenticated} />
