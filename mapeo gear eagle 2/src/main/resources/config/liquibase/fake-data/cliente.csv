@@ -1,11 +1,11 @@
 id;nombre;estado;direccion;total_puntos;cuenta_id
-1;Carlos Andrés Gómez;ACTIVO;Calle 80 # 94-15, Quirigua;1250;1
-2;María Fernanda López;ACTIVO;Carrera 68 # 22-40, Salitre;850;2
-3;Juan Sebastián Rodríguez;INACTIVO;Avenida Suba # 115-20;120;3
-4;Laura Camila Martínez;INACTIVO;Calle 13 # 65-10, Puente Aranda;0;4
-5;Andrés Felipe Torres;INACTIVO;Carrera 30 # 45-12, Teusaquillo;45;5
-6;Valentina Ramírez;ACTIVO;Calle 170 # 54-30, Toberín;3400;6
-7;Diego Alejandro Castro;INACTIVO;Avenida Boyacá # 64-18, Normandía;300;7
-8;Natalia Sofía Vargas;ACTIVO;Carrera 7 # 127-48, Usaquén;2150;8
-9;Julián David Morales;INACTIVO;Calle 26 # 85D-55, Modelia;90;9
-10;Paula Andrea Herrera;ACTIVO;Carrera 15 # 93-60, Chicó;1890;10
+1;Carlos Ramírez;ACTIVO;Calle 45 #12-30;350;1
+2;Laura Gómez;ACTIVO;Carrera 7 #80-15;120;2
+3;Andrés Torres;INACTIVO;Av. Boyacá #60-22;0;3
+4;María Pérez;ACTIVO;Calle 100 #15-40;780;4
+5;Juan Rodríguez;INACTIVO;Carrera 50 #25-10;45;5
+6;Sofía Martínez;ACTIVO;Calle 26 #68-91;510;6
+7;Diego Herrera;ACTIVO;Carrera 13 #54-20;230;7
+8;Valentina Castro;INACTIVO;Calle 72 #10-34;60;8
+9;Felipe Vargas;ACTIVO;Av. Caracas #45-18;940;9
+10;Camila Ruiz;ACTIVO;Calle 63 #24-50;410;10
