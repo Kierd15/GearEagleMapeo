@@ -1,10 +1,133 @@
-/* ==========================================================================
-Main page styles
-========================================================================== */
-.hipster {
-  display: inline-block;
-  width: 100%;
-  height: 497px;
-  background: url('/content/images/jhipster_family_member_1.svg') no-repeat center top;
-  background-size: contain;
+.gear-eagle-landing {
+  min-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  /* Fondo unificado más elegante y profundo */
+  background: linear-gradient(180deg, #0b192c 0%, #102a43 100%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Navbar integrado al mismo tono oscuro */
+  .gear-navbar {
+    background-color: rgba(7, 18, 32, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-menu-icon {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #f97316;
+    }
+  }
+
+  .brand-icon-box {
+    background-color: #f97316; /* Naranja de acento */
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      stroke: #ffffff !important; /* Engranaje blanco */
+    }
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .brand-subtitle {
+    font-size: 0.78rem;
+    color: #9fb3c8;
+    line-height: 1.2;
+  }
+
+  /* Hero Section */
+  .gear-hero {
+    flex: 1;
+    padding: 4rem 1rem;
+  }
+
+  .hero-icon-box {
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      stroke: #f97316 !important; /* Engranaje naranja brillante */
+    }
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #ffffff;
+  }
+
+  .hero-description {
+    max-width: 600px;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: #bcccdc;
+  }
+
+  /* Botón principal (Registrarse) en Naranja */
+  .btn-hero:first-child {
+    background-color: #f97316 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #ea580c !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Botón secundario (Consultar Mi Servicio) transparente con borde */
+  .btn-hero:last-child {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.14) !important;
+      border-color: #ffffff !important;
+      transform: translateY(-2px);
+    }
+  }
 }
