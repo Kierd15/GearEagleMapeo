@@ -5,7 +5,7 @@ import { NavLink as Link } from 'react-router';
 import { faHome } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import logo from '/content/images/logo-jhipster.png';
+import logo from '/content/images/logo-geareagle.png';
 
 export const BrandIcon = props => (
   <div {...props} className="brand-icon">
