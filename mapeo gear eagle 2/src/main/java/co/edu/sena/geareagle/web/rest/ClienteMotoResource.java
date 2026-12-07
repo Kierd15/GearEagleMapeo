@@ -1,6 +1,7 @@
 package co.edu.sena.geareagle.web.rest;
 
 import co.edu.sena.geareagle.repository.ClienteMotoRepository;
+import co.edu.sena.geareagle.security.AuthoritiesConstants;
 import co.edu.sena.geareagle.service.ClienteMotoService;
 import co.edu.sena.geareagle.service.dto.ClienteMotoDTO;
 import co.edu.sena.geareagle.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class ClienteMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ClienteMotoDTO> createClienteMoto(@Valid @RequestBody ClienteMotoDTO clienteMotoDTO) throws URISyntaxException {
         LOG.debug("REST request to save ClienteMoto : {}", clienteMotoDTO);
         if (clienteMotoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class ClienteMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ClienteMotoDTO> updateClienteMoto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody ClienteMotoDTO clienteMotoDTO
@@ -111,6 +115,7 @@ public class ClienteMotoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ClienteMotoDTO> partialUpdateClienteMoto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody ClienteMotoDTO clienteMotoDTO
@@ -143,6 +148,7 @@ public class ClienteMotoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cliente Motos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<List<ClienteMotoDTO>> getAllClienteMotos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class ClienteMotoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the clienteMotoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<ClienteMotoDTO> getClienteMoto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get ClienteMoto : {}", id);
         Optional<ClienteMotoDTO> clienteMotoDTO = clienteMotoService.findOne(id);
@@ -178,6 +185,7 @@ public class ClienteMotoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public ResponseEntity<Void> deleteClienteMoto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete ClienteMoto : {}", id);
         clienteMotoService.delete(id);
