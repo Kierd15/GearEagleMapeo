@@ -1,6 +1,7 @@
 package co.edu.sena.geareagle.web.rest;
 
 import co.edu.sena.geareagle.repository.OrdenTrabajoRepository;
+import co.edu.sena.geareagle.security.AuthoritiesConstants;
 import co.edu.sena.geareagle.service.OrdenTrabajoService;
 import co.edu.sena.geareagle.service.dto.OrdenTrabajoDTO;
 import co.edu.sena.geareagle.web.rest.errors.BadRequestAlertException;
@@ -19,6 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -56,6 +58,7 @@ public class OrdenTrabajoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoDTO> createOrdenTrabajo(@Valid @RequestBody OrdenTrabajoDTO ordenTrabajoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save OrdenTrabajo : {}", ordenTrabajoDTO);
@@ -79,6 +82,7 @@ public class OrdenTrabajoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoDTO> updateOrdenTrabajo(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody OrdenTrabajoDTO ordenTrabajoDTO
@@ -113,6 +117,7 @@ public class OrdenTrabajoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoDTO> partialUpdateOrdenTrabajo(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody OrdenTrabajoDTO ordenTrabajoDTO
@@ -146,6 +151,7 @@ public class OrdenTrabajoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Orden Trabajos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<List<OrdenTrabajoDTO>> getAllOrdenTrabajos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "filter", required = false) String filter,
@@ -173,6 +179,7 @@ public class OrdenTrabajoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the ordenTrabajoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoDTO> getOrdenTrabajo(@PathVariable("id") Long id) {
         LOG.debug("REST request to get OrdenTrabajo : {}", id);
         Optional<OrdenTrabajoDTO> ordenTrabajoDTO = ordenTrabajoService.findOne(id);
@@ -186,6 +193,7 @@ public class OrdenTrabajoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public ResponseEntity<Void> deleteOrdenTrabajo(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete OrdenTrabajo : {}", id);
         ordenTrabajoService.delete(id);
