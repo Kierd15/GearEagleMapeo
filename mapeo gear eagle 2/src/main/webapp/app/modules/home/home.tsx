@@ -1,7 +1,7 @@
 import './home.scss';
 
 import React from 'react';
-import { Button, Container, Nav, Navbar } from 'react-bootstrap';
+import { Container, Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router';
 
 import { useAppSelector } from 'app/config/store';
@@ -14,27 +14,16 @@ export const Home = () => {
       {/* Barra de Navegación Superior */}
       <Navbar expand="lg" variant="dark" className="gear-navbar py-3">
         <Container fluid className="px-4 px-lg-5">
-          <div className="d-flex align-items-center gap-3">
-            {/* Botón menú lateral */}
-            <button className="btn-menu-icon" aria-label="Menú">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            </button>
-
-            {/* Logo y Marca */}
-            <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3 m-0">
-              <div className="brand-icon-box">
-                <GearIcon size={26} />
-              </div>
-              <div className="d-flex flex-column">
-                <span className="brand-title">GEAR EAGLE</span>
-                <span className="brand-subtitle">Taller de Motocicletas</span>
-              </div>
-            </Navbar.Brand>
-          </div>
+          {/* Logo y Marca */}
+          <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3 m-0">
+            <div className="brand-icon-box">
+              <GearIcon size={26} />
+            </div>
+            <div className="d-flex flex-column">
+              <span className="brand-title">GEAR EAGLE</span>
+              <span className="brand-subtitle">Taller de Motocicletas</span>
+            </div>
+          </Navbar.Brand>
 
           <Navbar.Toggle aria-controls="gear-nav" />
 
@@ -90,7 +79,7 @@ export const Home = () => {
               </svg>
             </Link>
           ) : (
-            <Link to="/entities" className="btn btn-light btn-hero d-flex align-items-center gap-2 shadow-sm">
+            <Link to="/orden-trabajo" className="btn btn-light btn-hero d-flex align-items-center gap-2 shadow-sm">
               <span>Panel de Control</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -99,7 +88,10 @@ export const Home = () => {
             </Link>
           )}
 
-          <Link to="/consultar-servicio" className="btn btn-light btn-hero d-flex align-items-center gap-2 shadow-sm">
+          <Link
+            to={account?.login ? '/orden-trabajo' : '/login'}
+            className="btn btn-light btn-hero d-flex align-items-center gap-2 shadow-sm"
+          >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -108,6 +100,82 @@ export const Home = () => {
           </Link>
         </div>
       </main>
+
+      {/* Sección 1: ¿Por qué elegirnos? */}
+      <section id="por-que-elegirnos" className="py-5 bg-white text-dark">
+        <Container className="py-4">
+          <h2 className="text-center fw-bold mb-4">¿Por qué elegirnos?</h2>
+          <div className="row g-4 text-center">
+            <div className="col-md-4">
+              <div className="p-4 border rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Diagnóstico Especializado</h5>
+                <p className="text-muted mb-0">Equipos de telemetría y escáner para motocicletas de bajo, medio y alto cilindraje.</p>
+              </div>
+            </div>
+            <div className="col-md-4">
+              <div className="p-4 border rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Repuestos Originales</h5>
+                <p className="text-muted mb-0">Inventario garantizado y trazabilidad completa en cada orden de trabajo.</p>
+              </div>
+            </div>
+            <div className="col-md-4">
+              <div className="p-4 border rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Seguimiento en Tiempo Real</h5>
+                <p className="text-muted mb-0">Consulta el estado de reparación y el historial técnico de tu moto en línea.</p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Sección 2: Servicios */}
+      <section id="servicios" className="py-5 bg-light text-dark">
+        <Container className="py-4">
+          <h2 className="text-center fw-bold mb-4">Nuestros Servicios</h2>
+          <div className="row g-4">
+            <div className="col-md-4">
+              <div className="p-4 bg-white rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Mantenimiento Preventivo</h5>
+                <p className="text-muted mb-0">Cambio de aceite, calibración de válvulas, sincronización y revisión de frenos.</p>
+              </div>
+            </div>
+            <div className="col-md-4">
+              <div className="p-4 bg-white rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Reparación de Motor</h5>
+                <p className="text-muted mb-0">Ajuste general, sistema de embrague, caja de cambios y sistema de refrigeración.</p>
+              </div>
+            </div>
+            <div className="col-md-4">
+              <div className="p-4 bg-white rounded-3 h-100 shadow-sm">
+                <h5 className="fw-bold">Sistema Eléctrico</h5>
+                <p className="text-muted mb-0">Revisión de encendido, carga de batería, luces LED e inyección electrónica.</p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Sección 3: Repuestos */}
+      <section id="repuestos" className="py-5 bg-white text-dark">
+        <Container className="py-4 text-center">
+          <h2 className="fw-bold mb-3">Catálogo de Repuestos</h2>
+          <p className="text-muted mb-4">Kits de arrastre, pastillas de freno, filtros, lubricantes y componentes eléctricos.</p>
+          {account?.login && (
+            <Link to="/producto" className="btn btn-primary px-4 py-2">
+              Ver Inventario de Productos
+            </Link>
+          )}
+        </Container>
+      </section>
+
+      {/* Sección 4: Contacto */}
+      <section id="contacto" className="py-5 bg-light text-dark">
+        <Container className="py-4 text-center">
+          <h2 className="fw-bold mb-3">Contacto</h2>
+          <p className="text-muted mb-1">Bogotá D.C., Colombia · Lunes a Sábado: 8:00 a.m. - 6:00 p.m.</p>
+          <p className="text-muted mb-0">Teléfono: (601) 555-0192 · Correo: contacto@geareagle.com</p>
+        </Container>
+      </section>
     </div>
   );
 };

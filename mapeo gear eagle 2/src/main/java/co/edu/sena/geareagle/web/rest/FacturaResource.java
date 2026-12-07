@@ -1,6 +1,7 @@
 package co.edu.sena.geareagle.web.rest;
 
 import co.edu.sena.geareagle.repository.FacturaRepository;
+import co.edu.sena.geareagle.security.AuthoritiesConstants;
 import co.edu.sena.geareagle.service.FacturaService;
 import co.edu.sena.geareagle.service.dto.FacturaDTO;
 import co.edu.sena.geareagle.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class FacturaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<FacturaDTO> createFactura(@Valid @RequestBody FacturaDTO facturaDTO) throws URISyntaxException {
         LOG.debug("REST request to save Factura : {}", facturaDTO);
         if (facturaDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class FacturaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<FacturaDTO> updateFactura(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody FacturaDTO facturaDTO
@@ -111,6 +115,7 @@ public class FacturaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<FacturaDTO> partialUpdateFactura(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody FacturaDTO facturaDTO
@@ -142,6 +147,7 @@ public class FacturaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Facturas in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<List<FacturaDTO>> getAllFacturas(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Facturas");
         Page<FacturaDTO> page = facturaService.findAll(pageable);
@@ -156,6 +162,7 @@ public class FacturaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the facturaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<FacturaDTO> getFactura(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Factura : {}", id);
         Optional<FacturaDTO> facturaDTO = facturaService.findOne(id);
@@ -169,6 +176,7 @@ public class FacturaResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public ResponseEntity<Void> deleteFactura(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Factura : {}", id);
         facturaService.delete(id);

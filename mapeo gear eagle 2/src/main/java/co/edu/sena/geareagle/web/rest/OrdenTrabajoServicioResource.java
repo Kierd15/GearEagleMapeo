@@ -1,6 +1,7 @@
 package co.edu.sena.geareagle.web.rest;
 
 import co.edu.sena.geareagle.repository.OrdenTrabajoServicioRepository;
+import co.edu.sena.geareagle.security.AuthoritiesConstants;
 import co.edu.sena.geareagle.service.OrdenTrabajoServicioService;
 import co.edu.sena.geareagle.service.dto.OrdenTrabajoServicioDTO;
 import co.edu.sena.geareagle.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -58,6 +60,7 @@ public class OrdenTrabajoServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoServicioDTO> createOrdenTrabajoServicio(
         @Valid @RequestBody OrdenTrabajoServicioDTO ordenTrabajoServicioDTO
     ) throws URISyntaxException {
@@ -82,6 +85,7 @@ public class OrdenTrabajoServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoServicioDTO> updateOrdenTrabajoServicio(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody OrdenTrabajoServicioDTO ordenTrabajoServicioDTO
@@ -116,6 +120,7 @@ public class OrdenTrabajoServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoServicioDTO> partialUpdateOrdenTrabajoServicio(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody OrdenTrabajoServicioDTO ordenTrabajoServicioDTO
@@ -148,6 +153,7 @@ public class OrdenTrabajoServicioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Orden Trabajo Servicios in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<List<OrdenTrabajoServicioDTO>> getAllOrdenTrabajoServicios(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -170,6 +176,7 @@ public class OrdenTrabajoServicioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the ordenTrabajoServicioDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<OrdenTrabajoServicioDTO> getOrdenTrabajoServicio(@PathVariable("id") Long id) {
         LOG.debug("REST request to get OrdenTrabajoServicio : {}", id);
         Optional<OrdenTrabajoServicioDTO> ordenTrabajoServicioDTO = ordenTrabajoServicioService.findOne(id);
@@ -183,6 +190,7 @@ public class OrdenTrabajoServicioResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public ResponseEntity<Void> deleteOrdenTrabajoServicio(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete OrdenTrabajoServicio : {}", id);
         ordenTrabajoServicioService.delete(id);

@@ -1,6 +1,7 @@
 package co.edu.sena.geareagle.web.rest;
 
 import co.edu.sena.geareagle.repository.ProductoRepository;
+import co.edu.sena.geareagle.security.AuthoritiesConstants;
 import co.edu.sena.geareagle.service.ProductoService;
 import co.edu.sena.geareagle.service.dto.ProductoDTO;
 import co.edu.sena.geareagle.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class ProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ProductoDTO> createProducto(@Valid @RequestBody ProductoDTO productoDTO) throws URISyntaxException {
         LOG.debug("REST request to save Producto : {}", productoDTO);
         if (productoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class ProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ProductoDTO> updateProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody ProductoDTO productoDTO
@@ -111,6 +115,7 @@ public class ProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "')")
     public ResponseEntity<ProductoDTO> partialUpdateProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody ProductoDTO productoDTO
@@ -142,6 +147,7 @@ public class ProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Productos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<List<ProductoDTO>> getAllProductos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Productos");
         Page<ProductoDTO> page = productoService.findAll(pageable);
@@ -156,6 +162,7 @@ public class ProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the productoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "', '" + AuthoritiesConstants.ALMACENISTA + "', '" + AuthoritiesConstants.MECANICO + "')")
     public ResponseEntity<ProductoDTO> getProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Producto : {}", id);
         Optional<ProductoDTO> productoDTO = productoService.findOne(id);
@@ -169,6 +176,7 @@ public class ProductoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('" + AuthoritiesConstants.ADMIN + "')")
     public ResponseEntity<Void> deleteProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Producto : {}", id);
         productoService.delete(id);
