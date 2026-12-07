@@ -13,7 +13,7 @@ import { Brand, Home } from './header-components';
 export interface IHeaderProps {
   isAuthenticated: boolean;
   isAdmin: boolean;
-  ribbonEnv: string;
+
   isInProduction: boolean;
   isOpenAPIEnabled: boolean;
 }
@@ -30,14 +30,8 @@ const Header = (props: IHeaderProps) => {
     }
   }, [loadingCount]);
 
-  const renderDevRibbon = () =>
-    !props.isInProduction && (
-      <div className="ribbon dev">
-        <a href="">Development</a>
-      </div>
-    );
 
-  /* jhipster-needle-add-element-to-menu - JHipster will add new menu items here */
+ // aqui añadimos los elementos para el menu de roles, entidades y admin, que solo se muestran si el usuario esta autenticado y tiene los permisos necesarios
 
   return (
     <div id="app-header">

@@ -5,11 +5,11 @@ import { NavLink as Link } from 'react-router';
 import { faHome } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import logo from '/content/images/logo-jhipster.png';
 
-export const BrandIcon = props => (
+
+export const BrandIcon = (props: React.HTMLAttributes<HTMLDivElement>) => (
   <div {...props} className="brand-icon">
-    <img src={logo} alt="Logo" />
+    <img src="content/images/logo.png" alt="Logo" />
   </div>
 );
 
@@ -17,7 +17,6 @@ export const Brand = () => (
   <NavbarBrand as={Link} to="/" className="brand-logo">
     <BrandIcon />
     <span className="brand-title">Geareagle</span>
-    <span className="navbar-version">{VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`}</span>
   </NavbarBrand>
 );
 
