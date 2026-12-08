@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useCanEdit } from 'app/config/permissions';
 import { Button, Table } from 'react-bootstrap';
 import { JhiItemCount, JhiPagination, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -7,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { useCanDelete, useCanEdit } from 'app/config/permissions';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { overridePaginationStateWithQueryParams } from 'app/shared/util/entity-utils';
 import { ASC, DESC, ITEMS_PER_PAGE, SORT } from 'app/shared/util/pagination.constants';
@@ -15,6 +15,7 @@ import { getEntities } from './cliente.reducer';
 
 export const Cliente = () => {
   const canEdit = useCanEdit('cliente');
+  const canDelete = useCanDelete();
   const dispatch = useAppDispatch();
 
   const pageLocation = useLocation();
@@ -100,10 +101,12 @@ export const Cliente = () => {
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
             <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
           </Button>
-          <Link to="/cliente/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
-            <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Cliente
-          </Link>
+          {canEdit && (
+            <Link to="/cliente/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
+              <FontAwesomeIcon icon="plus" />
+              &nbsp; Crear nuevo Cliente
+            </Link>
+          )}
         </div>
       </h2>
       <div className="table-responsive">
@@ -150,25 +153,29 @@ export const Cliente = () => {
                       <Button as={Link as any} to={`/cliente/${cliente.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
                         <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
                       </Button>
-                      <Button
-                        as={Link as any}
-                        to={`/cliente/${cliente.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
-                        variant="primary"
-                        size="sm"
-                        data-cy="entityEditButton"
-                      >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
-                      </Button>
-                      <Button
-                        onClick={() =>
-                          (globalThis.location.href = `/cliente/${cliente.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
-                        }
-                        variant="danger"
-                        size="sm"
-                        data-cy="entityDeleteButton"
-                      >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
-                      </Button>
+                      {canEdit && (
+                        <Button
+                          as={Link as any}
+                          to={`/cliente/${cliente.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
+                          variant="primary"
+                          size="sm"
+                          data-cy="entityEditButton"
+                        >
+                          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        </Button>
+                      )}
+                      {canDelete && (
+                        <Button
+                          onClick={() =>
+                            (globalThis.location.href = `/cliente/${cliente.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
+                          }
+                          variant="danger"
+                          size="sm"
+                          data-cy="entityDeleteButton"
+                        >
+                          <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        </Button>
+                      )}
                     </div>
                   </td>
                 </tr>

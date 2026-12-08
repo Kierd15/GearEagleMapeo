@@ -18,7 +18,6 @@ import OrdenTrabajoServicio from './orden-trabajo-servicio';
 import Producto from './producto';
 import Servicio from './servicio';
 import TipoDocumento from './tipo-documento';
-/* jhipster-needle-add-route-import - JHipster will add routes here */
 
 const Guard = ({ entity, children }: { entity: EntityKey; children: React.ReactNode }) => (
   <PrivateRoute hasAnyAuthorities={ACCESS[entity].view}>{children}</PrivateRoute>

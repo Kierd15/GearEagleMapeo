@@ -6,7 +6,6 @@ import profile, { getProfile } from './application-profile';
 
 describe('Profile reducer tests', () => {
   const initialState = {
-    ribbonEnv: '',
     inProduction: true,
     isOpenAPIEnabled: false,
   };

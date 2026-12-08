@@ -6,11 +6,13 @@ import { Link, useParams } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { APP_DATE_FORMAT } from 'app/config/constants';
+import { useCanEdit } from 'app/config/permissions';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 
 import { getEntity } from './orden-trabajo.reducer';
 
 export const OrdenTrabajoDetail = () => {
+  const canEdit = useCanEdit('orden-trabajo');
   const dispatch = useAppDispatch();
 
   const { id } = useParams<'id'>();
@@ -57,9 +59,11 @@ export const OrdenTrabajoDetail = () => {
           <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
         </Button>
         &nbsp;
-        <Button as={Link as any} to={`/orden-trabajo/${ordenTrabajoEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
-        </Button>
+        {canEdit && (
+          <Button as={Link as any} to={`/orden-trabajo/${ordenTrabajoEntity.id}/edit`} replace variant="primary">
+            <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          </Button>
+        )}
       </Col>
     </Row>
   );

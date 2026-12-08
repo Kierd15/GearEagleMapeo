@@ -1,6 +1,8 @@
 import React from 'react';
 import { Route } from 'react-router';
 
+import { ACCESS, REMOVE } from 'app/config/permissions';
+import PrivateRoute from 'app/shared/auth/private-route';
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
 import TipoDocumento from './tipo-documento';
@@ -11,11 +13,32 @@ import TipoDocumentoUpdate from './tipo-documento-update';
 const TipoDocumentoRoutes = () => (
   <ErrorBoundaryRoutes>
     <Route index element={<TipoDocumento />} />
-    <Route path="new" element={<TipoDocumentoUpdate />} />
+    <Route
+      path="new"
+      element={
+        <PrivateRoute hasAnyAuthorities={ACCESS['tipo-documento'].edit}>
+          <TipoDocumentoUpdate />
+        </PrivateRoute>
+      }
+    />
     <Route path=":id">
       <Route index element={<TipoDocumentoDetail />} />
-      <Route path="edit" element={<TipoDocumentoUpdate />} />
-      <Route path="delete" element={<TipoDocumentoDeleteDialog />} />
+      <Route
+        path="edit"
+        element={
+          <PrivateRoute hasAnyAuthorities={ACCESS['tipo-documento'].edit}>
+            <TipoDocumentoUpdate />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="delete"
+        element={
+          <PrivateRoute hasAnyAuthorities={REMOVE}>
+            <TipoDocumentoDeleteDialog />
+          </PrivateRoute>
+        }
+      />
     </Route>
   </ErrorBoundaryRoutes>
 );
