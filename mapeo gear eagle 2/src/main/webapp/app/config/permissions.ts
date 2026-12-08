@@ -22,7 +22,7 @@ export const ACCESS = {
   factura: { view: [A.ADMIN, A.ALMACENISTA], edit: [A.ADMIN, A.ALMACENISTA] },
 };
 
-const REMOVE = SOLO_ADMIN;
+export const REMOVE = SOLO_ADMIN;   // antes: const REMOVE = SOLO_ADMIN;
 
 export type EntityKey = keyof typeof ACCESS;
 
@@ -32,5 +32,5 @@ export const useCanView = (entity: EntityKey) =>
 export const useCanEdit = (entity: EntityKey) =>
   useAppSelector(state => hasAnyAuthority(state.authentication.account.authorities, ACCESS[entity].edit));
 
-export const useCanDelete = (_entity: EntityKey) =>
+export const useCanDelete = () =>
   useAppSelector(state => hasAnyAuthority(state.authentication.account.authorities, REMOVE));
