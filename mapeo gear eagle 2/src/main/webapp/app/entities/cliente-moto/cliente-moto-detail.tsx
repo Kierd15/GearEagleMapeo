@@ -4,11 +4,13 @@ import { Link, useParams } from 'react-router';
 import {} from 'react-jhipster';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { useCanEdit } from 'app/config/permissions';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 
 import { getEntity } from './cliente-moto.reducer';
 
 export const ClienteMotoDetail = () => {
+  const canEdit = useCanEdit('cliente-moto');
   const dispatch = useAppDispatch();
 
   const { id } = useParams<'id'>();
@@ -40,9 +42,11 @@ export const ClienteMotoDetail = () => {
           <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
         </Button>
         &nbsp;
-        <Button as={Link as any} to={`/cliente-moto/${clienteMotoEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
-        </Button>
+        {canEdit && (
+          <Button as={Link as any} to={`/cliente-moto/${clienteMotoEntity.id}/edit`} replace variant="primary">
+            <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          </Button>
+        )}
       </Col>
     </Row>
   );

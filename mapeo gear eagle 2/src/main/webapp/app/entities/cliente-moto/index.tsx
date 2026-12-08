@@ -1,6 +1,8 @@
 import React from 'react';
 import { Route } from 'react-router';
 
+import { ACCESS, REMOVE } from 'app/config/permissions';
+import PrivateRoute from 'app/shared/auth/private-route';
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
 import ClienteMoto from './cliente-moto';
@@ -11,11 +13,32 @@ import ClienteMotoUpdate from './cliente-moto-update';
 const ClienteMotoRoutes = () => (
   <ErrorBoundaryRoutes>
     <Route index element={<ClienteMoto />} />
-    <Route path="new" element={<ClienteMotoUpdate />} />
+    <Route
+      path="new"
+      element={
+        <PrivateRoute hasAnyAuthorities={ACCESS['cliente-moto'].edit}>
+          <ClienteMotoUpdate />
+        </PrivateRoute>
+      }
+    />
     <Route path=":id">
       <Route index element={<ClienteMotoDetail />} />
-      <Route path="edit" element={<ClienteMotoUpdate />} />
-      <Route path="delete" element={<ClienteMotoDeleteDialog />} />
+      <Route
+        path="edit"
+        element={
+          <PrivateRoute hasAnyAuthorities={ACCESS['cliente-moto'].edit}>
+            <ClienteMotoUpdate />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="delete"
+        element={
+          <PrivateRoute hasAnyAuthorities={REMOVE}>
+            <ClienteMotoDeleteDialog />
+          </PrivateRoute>
+        }
+      />
     </Route>
   </ErrorBoundaryRoutes>
 );

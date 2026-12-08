@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import { useCanDelete, useCanEdit } from 'app/config/permissions';
 import { useAppDispatch, useAppSelector } from 'app/config/store';
 import { overridePaginationStateWithQueryParams } from 'app/shared/util/entity-utils';
 import { ASC, DESC, ITEMS_PER_PAGE, SORT } from 'app/shared/util/pagination.constants';
@@ -13,6 +14,8 @@ import { ASC, DESC, ITEMS_PER_PAGE, SORT } from 'app/shared/util/pagination.cons
 import { getEntities } from './orden-trabajo-servicio.reducer';
 
 export const OrdenTrabajoServicio = () => {
+  const canEdit = useCanEdit('orden-trabajo-servicio');
+  const canDelete = useCanDelete();
   const dispatch = useAppDispatch();
 
   const pageLocation = useLocation();
@@ -98,15 +101,17 @@ export const OrdenTrabajoServicio = () => {
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
             <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
           </Button>
-          <Link
-            to="/orden-trabajo-servicio/new"
-            className="btn btn-primary jh-create-entity"
-            id="jh-create-entity"
-            data-cy="entityCreateButton"
-          >
-            <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Orden Trabajo Servicio
-          </Link>
+          {canEdit && (
+            <Link
+              to="/orden-trabajo-servicio/new"
+              className="btn btn-primary jh-create-entity"
+              id="jh-create-entity"
+              data-cy="entityCreateButton"
+            >
+              <FontAwesomeIcon icon="plus" />
+              &nbsp; Crear nuevo Orden Trabajo Servicio
+            </Link>
+          )}
         </div>
       </h2>
       <div className="table-responsive">
@@ -167,25 +172,29 @@ export const OrdenTrabajoServicio = () => {
                       >
                         <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
                       </Button>
-                      <Button
-                        as={Link as any}
-                        to={`/orden-trabajo-servicio/${ordenTrabajoServicio.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
-                        variant="primary"
-                        size="sm"
-                        data-cy="entityEditButton"
-                      >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
-                      </Button>
-                      <Button
-                        onClick={() =>
-                          (globalThis.location.href = `/orden-trabajo-servicio/${ordenTrabajoServicio.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
-                        }
-                        variant="danger"
-                        size="sm"
-                        data-cy="entityDeleteButton"
-                      >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
-                      </Button>
+                      {canEdit && (
+                        <Button
+                          as={Link as any}
+                          to={`/orden-trabajo-servicio/${ordenTrabajoServicio.id}/edit?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`}
+                          variant="primary"
+                          size="sm"
+                          data-cy="entityEditButton"
+                        >
+                          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        </Button>
+                      )}
+                      {canDelete && (
+                        <Button
+                          onClick={() =>
+                            (globalThis.location.href = `/orden-trabajo-servicio/${ordenTrabajoServicio.id}/delete?page=${paginationState.activePage}&sort=${paginationState.sort},${paginationState.order}`)
+                          }
+                          variant="danger"
+                          size="sm"
+                          data-cy="entityDeleteButton"
+                        >
+                          <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        </Button>
+                      )}
                     </div>
                   </td>
                 </tr>
